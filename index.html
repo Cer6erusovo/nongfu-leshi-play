@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#fff8ec" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="农夫乐事" />
+    <meta name="format-detection" content="telephone=no" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+    <title>农夫乐事 · 栖霞镇暖阳 3D</title>
+    <script type="module" crossorigin src="./assets/index-Bc-HtJaL.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-C1pT1Phr.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="gameCanvas"></canvas>
+
+      <!-- 第一人称中心极简准星（锁定目标时变为薄荷绿圆环，第三人称自动隐藏） -->
+      <div id="reticle" class="reticle" aria-hidden="true"></div>
+      <div id="targetPill" class="target-pill hidden"></div>
+
+      <!-- 顶部自适应网格 HUD（桌面三栏 + 手机双行堆叠，零重叠） -->
+      <header class="hud-top">
+        <div class="hud-area top-left">
+          <div class="cream-pill status-row">
+            <div class="avatar-badge">熙</div>
+            <div class="status-meta">
+              <div class="status-nums">
+                <span id="coinText">🪙 120</span>
+                <span id="repText">★ 口碑 12</span>
+                <span id="heatText">🔥 热度 1</span>
+              </div>
+              <div class="bars">
+                <div class="bar-wrap" title="饱腹">
+                  <span>🍙</span>
+                  <div class="bar"><i id="hungerBar" style="width: 82%; background: #e89b45"></i></div>
+                </div>
+                <div class="bar-wrap" title="口渴">
+                  <span>💧</span>
+                  <div class="bar"><i id="thirstBar" style="width: 74%; background: #56b5d8"></i></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hud-area top-center">
+          <div class="cream-pill clock-pill">
+            <span id="seasonText">☀️ 春 · 第 1 天</span>
+            <span id="timeText">09:20</span>
+            <button id="shopToggleBtn" class="sign-chip open" type="button">营业中</button>
+          </div>
+          <div id="eventToast" class="event-toast hidden"></div>
+          <div class="sub-pills">
+            <button id="zoneMapBtn" class="mini-pill" type="button" title="栖霞镇箱庭地图 (G)">🗺 暖阳烘焙馆</button>
+            <button id="onlineBtn" class="mini-pill" type="button" title="好友联机">⚪ 单机</button>
+          </div>
+        </div>
+
+        <div class="hud-area top-right">
+          <button id="viewToggleBtn" class="view-btn" type="button" title="切换视角 (V)">
+            🎥 第一人称 <kbd>V</kbd>
+          </button>
+          <button id="journalBtn" class="icon-btn" type="button" title="手账">📖</button>
+          <button id="buildBtn" class="icon-btn" type="button" title="装修模式 (M)">🛠</button>
+          <button id="platformBtn" class="icon-btn" type="button" title="三端畅玩与全屏设置">📱</button>
+        </div>
+
+        <!-- 调试/快捷手持物切换（同步切换 1P 右下角 3D 悬浮手持物与上下文过滤） -->
+        <div class="held-strip" id="heldStrip" aria-label="手持物切换"></div>
+      </header>
+
+      <!-- 底部左侧：按住才出现的隐形摇杆 -->
+      <div id="joystickZone" class="joystick-zone">
+        <div id="joystickBase" class="joystick-base hidden">
+          <div id="joystickKnob" class="joystick-knob"></div>
+        </div>
+      </div>
+
+      <!-- 右下：背包小圆键 + 智能大圆键 + 最多 2 个边缘微滑切邻格小点 -->
+      <div class="hud bottom-right">
+        <button id="bagBtn" class="bag-btn" type="button" title="背包 (B)">
+          <span>🎒</span>
+          <small>背包</small>
+          <span id="bagBadge" class="bag-badge hidden">0</span>
+        </button>
+        <div class="action-cluster">
+          <div id="altDots" class="alt-dots"></div>
+          <button id="actionBtn" class="big-btn dim" type="button">
+            <span id="actionIcon">·</span>
+            <small id="actionLabel">靠近试试</small>
+          </button>
+        </div>
+      </div>
+
+      <!-- 左下轻提示条 -->
+      <div id="toast" class="toast hidden"></div>
+
+      <!-- 场景切换暖奶油转场幕布（0.36s） -->
+      <div id="zoneTransition" class="zone-transition" aria-hidden="true">
+        <div id="zoneTransitionTitle" class="zone-transition-card"></div>
+      </div>
+
+      <!-- 通用奶油信纸弹层 -->
+      <div id="modalOverlay" class="modal-overlay hidden">
+        <div class="paper-modal" id="modalBox">
+          <div class="modal-header">
+            <h2 id="modalTitle">提示</h2>
+            <button id="modalClose" class="close-btn" type="button">✕</button>
+          </div>
+          <div id="modalBody" class="modal-body"></div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

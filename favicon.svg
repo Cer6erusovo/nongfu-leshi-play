@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="oakFrame" x1="0" y1="0" x2="0.2" y2="1">
+      <stop offset="0%" stop-color="#E9C894"/>
+      <stop offset="50%" stop-color="#D5AB74"/>
+      <stop offset="100%" stop-color="#B08048"/>
+    </linearGradient>
+    <radialGradient id="creamWall" cx="52%" cy="50%" r="58%">
+      <stop offset="0%" stop-color="#FFFDF7"/>
+      <stop offset="100%" stop-color="#FFF8EC"/>
+    </radialGradient>
+    <linearGradient id="mintStripe" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#7ABEB1"/>
+      <stop offset="70%" stop-color="#5FA89B"/>
+      <stop offset="100%" stop-color="#4B8E82"/>
+    </linearGradient>
+    <linearGradient id="crustGold" x1="0.25" y1="0" x2="0.35" y2="1">
+      <stop offset="0%" stop-color="#FFE89E"/>
+      <stop offset="32%" stop-color="#F6BE56"/>
+      <stop offset="72%" stop-color="#E59734"/>
+      <stop offset="100%" stop-color="#B66422"/>
+    </linearGradient>
+    <clipPath id="innerClip">
+      <rect x="27" y="27" width="202" height="202" rx="28" ry="28"/>
+    </clipPath>
+  </defs>
+
+  <!-- 蜂蜜橡木外框 -->
+  <rect x="10" y="10" width="236" height="236" rx="40" ry="40" fill="url(#oakFrame)" stroke="#8A5C2D" stroke-width="4"/>
+  <!-- 暖阳奶油底 -->
+  <rect x="27" y="27" width="202" height="202" rx="28" ry="28" fill="url(#creamWall)" stroke="#8A5C2D" stroke-opacity="0.38" stroke-width="2.5"/>
+
+  <!-- 海盐薄荷绿圆弧波浪店招顶棚 -->
+  <g clip-path="url(#innerClip)">
+    <g transform="translate(0, 6)" opacity="0.14">
+      <path d="M22,22 H234 V86 A22,16 0 0 1 190,86 A22,16 0 0 1 148,86 A22,16 0 0 1 106,86 A22,16 0 0 1 64,86 A22,16 0 0 1 22,86 Z" fill="#925C26"/>
+    </g>
+    <path d="M23,24 H65 V85 A21,15 0 0 1 23,85 Z" fill="url(#mintStripe)"/>
+    <path d="M65,24 H107 V85 A21,15 0 0 1 65,85 Z" fill="#FFFAF0"/>
+    <path d="M107,24 H149 V85 A21,15 0 0 1 107,85 Z" fill="url(#mintStripe)"/>
+    <path d="M149,24 H191 V85 A21,15 0 0 1 149,85 Z" fill="#FFFAF0"/>
+    <path d="M191,24 H233 V85 A21,15 0 0 1 191,85 Z" fill="url(#mintStripe)"/>
+    <path d="M23,85 A21,15 0 0 0 65,85 A21,15 0 0 0 107,85 A21,15 0 0 0 149,85 A21,15 0 0 0 191,85 A21,15 0 0 0 233,85" fill="none" stroke="#45867A" stroke-opacity="0.65" stroke-width="3"/>
+
+    <!-- 可颂接触阴影 -->
+    <ellipse cx="128" cy="191" rx="68" ry="11" fill="#925C26" opacity="0.20"/>
+
+    <!-- 金黄酥皮可颂 -->
+    <g stroke="#7E441A" stroke-width="4.5" stroke-linejoin="round" fill="url(#crustGold)">
+      <ellipse cx="64" cy="185" rx="12" ry="9.5" transform="rotate(-74 64 185)"/>
+      <ellipse cx="192" cy="185" rx="12" ry="9.5" transform="rotate(74 192 185)"/>
+      <ellipse cx="76" cy="172" rx="17" ry="17.5" transform="rotate(-52 76 172)"/>
+      <ellipse cx="180" cy="172" rx="17" ry="17.5" transform="rotate(52 180 172)"/>
+      <ellipse cx="99" cy="158" rx="22" ry="25.5" transform="rotate(-24 99 158)"/>
+      <ellipse cx="157" cy="158" rx="22" ry="25.5" transform="rotate(24 157 158)"/>
+      <ellipse cx="128" cy="150" rx="25" ry="30"/>
+    </g>
+    <!-- 酥皮高光 -->
+    <ellipse cx="124" cy="133" rx="12" ry="6" fill="#FFF7D4" opacity="0.62"/>
+    <ellipse cx="95" cy="144" rx="9" ry="4.5" transform="rotate(-24 95 144)" fill="#FFE89E" opacity="0.55"/>
+    <ellipse cx="154" cy="144" rx="9" ry="4.5" transform="rotate(24 154 144)" fill="#FFE89E" opacity="0.55"/>
+
+    <!-- 两颗暖金色四角星光 -->
+    <path d="M193,113 Q193,128 208,128 Q193,128 193,143 Q193,128 178,128 Q193,128 193,113 Z" fill="#F8CE52" stroke="#DA9C2E" stroke-width="2" stroke-linejoin="round"/>
+    <circle cx="193" cy="128" r="3" fill="#FFF9D6"/>
+    <path d="M64,125 Q64,136 75,136 Q64,136 64,147 Q64,136 53,136 Q64,136 64,125 Z" fill="#F8CE52" stroke="#DA9C2E" stroke-width="1.8" stroke-linejoin="round"/>
+    <circle cx="64" cy="136" r="2.2" fill="#FFF9D6"/>
+  </g>
+</svg>
