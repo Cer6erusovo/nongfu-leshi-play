@@ -10,35 +10,44 @@
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-    <meta name="apple-mobile-web-app-title" content="农夫乐事" />
+    <meta name="apple-mobile-web-app-title" content="晨熙园物语" />
     <meta name="format-detection" content="telephone=no" />
     <link rel="manifest" href="./manifest.webmanifest" />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
-    <title>农夫乐事 · 栖霞镇暖阳 3D</title>
-    <script type="module" crossorigin src="./assets/index-B7zCpW9N.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-fbd8auPQ.css">
+    <title>晨熙园物语 · 栖霞镇暖阳 3D</title>
+    <script type="module" crossorigin src="./assets/index-vUIQzlgG.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/three-D7d0rDVp.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-lGIHdb85.css">
   </head>
   <body>
     <div id="app">
       <canvas id="gameCanvas"></canvas>
 
-      <!-- 第一人称中心极简准星（锁定目标时变为薄荷绿圆环，第三人称自动隐藏） -->
+      <!-- 极简按需准星：仅在 1P 且面前有多个竞争目标时轻柔淡入 -->
       <div id="reticle" class="reticle" aria-hidden="true"></div>
       <div id="targetPill" class="target-pill hidden"></div>
 
-      <!-- 顶部自适应网格 HUD（桌面三栏 + 手机双行堆叠，零重叠） -->
+      <!-- 进场 3.2s 后自动消失的场景标题横幅 -->
+      <div id="zoneBanner" class="zone-banner is-hidden" aria-live="polite">
+        <div id="zoneBannerTitle" class="zone-banner-title">暖阳烘焙馆</div>
+        <div id="zoneBannerSub" class="zone-banner-sub">前厅陈列 · 开放厨房 · 后院菜地</div>
+      </div>
+
+      <!-- 顶部自适应极简 HUD（绝大多数非关键信息自动隐藏/闲置柔化） -->
       <header class="hud-top">
         <div class="hud-area top-left">
-          <div class="cream-pill status-row">
-            <div class="avatar-badge">熙</div>
+          <div id="statusCard" class="cream-pill status-row hud-soft-idle">
+            <button id="avatarBadgeBtn" class="avatar-badge" type="button" title="换装捏人">熙</button>
             <div class="status-meta">
               <div class="status-nums">
                 <span id="coinText">🪙 120</span>
-                <span id="repText">★ 口碑 12</span>
-                <span id="heatText">🔥 热度 1</span>
+                <span id="secondaryStats" class="collapsible-h">
+                  <span id="repText">★ 12</span>
+                  <span id="heatText">🔥 Lv.1</span>
+                </span>
               </div>
-              <div class="bars">
+              <div id="vitalsBars" class="bars collapsible-v">
                 <div class="bar-wrap" title="饱腹">
                   <span>🍙</span>
                   <div class="bar"><i id="hungerBar" style="width: 82%; background: #e89b45"></i></div>
@@ -53,30 +62,34 @@
         </div>
 
         <div class="hud-area top-center">
-          <div class="cream-pill clock-pill">
-            <span id="seasonText">☀️ 春 · 第 1 天</span>
+          <div id="clockPill" class="cream-pill clock-pill hud-soft-idle" title="轻点查看状态与营业牌">
+            <span id="seasonText">☀️ 春1日</span>
             <span id="timeText">09:20</span>
             <button id="shopToggleBtn" class="sign-chip open" type="button">营业中</button>
           </div>
-          <div id="eventToast" class="event-toast hidden"></div>
-          <div class="sub-pills">
-            <button id="zoneMapBtn" class="mini-pill" type="button" title="栖霞镇箱庭地图 (G)">🗺 暖阳烘焙馆</button>
-            <button id="onlineBtn" class="mini-pill" type="button" title="好友联机">⚪ 单机</button>
+          <div id="eventToast" class="event-toast is-hidden"></div>
+          <div id="onlineToastPill" class="event-toast online-flash is-hidden"></div>
+        </div>
+
+        <div id="topRightGroup" class="hud-area top-right hud-soft-idle">
+          <button id="viewToggleBtn" class="view-btn" type="button" title="切换视角 (V)">
+            🎥 1P <kbd>V</kbd>
+          </button>
+          <button id="journalBtn" class="icon-btn" type="button" title="手账">📖</button>
+          <button id="hudMenuBtn" class="icon-btn" type="button" title="更多菜单" aria-expanded="false">☰</button>
+
+          <div id="hudMenuDrawer" class="hud-menu-drawer is-hidden" role="menu">
+            <button id="zoneMapBtn" class="menu-item-btn" type="button" title="栖霞镇箱庭地图 (G)">🗺 暖阳烘焙馆</button>
+            <button id="onlineBtn" class="menu-item-btn" type="button" title="好友联机">⚪ 单机</button>
+            <button id="buildBtn" class="menu-item-btn" type="button" title="装修模式 (M)">🛠 装修</button>
+            <button id="afkBtn" class="menu-item-btn" type="button" title="横屏看景与盯锅 (Z)">🍃 看景盯锅</button>
+            <button id="bgmToggleBtn" class="menu-item-btn" type="button" title="背景音乐与音效开关 (N)">🎵 音乐：开</button>
+            <button id="platformBtn" class="menu-item-btn" type="button" title="全屏与三端设置">📱 设置</button>
           </div>
         </div>
 
-        <div class="hud-area top-right">
-          <button id="viewToggleBtn" class="view-btn" type="button" title="切换视角 (V)">
-            🎥 第一人称 <kbd>V</kbd>
-          </button>
-          <button id="journalBtn" class="icon-btn" type="button" title="手账">📖</button>
-          <button id="buildBtn" class="icon-btn" type="button" title="装修模式 (M)">🛠</button>
-          <button id="afkBtn" class="icon-btn" type="button" title="竖屏挂机看店与看景模式 (Z)">🌙</button>
-          <button id="platformBtn" class="icon-btn" type="button" title="三端畅玩与全屏设置">📱</button>
-        </div>
-
-        <!-- 调试/快捷手持物切换（同步切换 1P 右下角 3D 悬浮手持物与上下文过滤） -->
-        <div class="held-strip" id="heldStrip" aria-label="手持物切换"></div>
+        <!-- 调试手持条：默认彻底隐藏，仅 ?debug=1 显现 -->
+        <div class="held-strip hidden" id="heldStrip" aria-label="手持物调试切换"></div>
       </header>
 
       <!-- 底部左侧：按住才出现的隐形摇杆 -->
@@ -86,16 +99,16 @@
         </div>
       </div>
 
-      <!-- 右下：背包小圆键 + 智能大圆键 + 最多 2 个边缘微滑切邻格小点 -->
+      <!-- 右下：背包小圆键 + 智能大圆键（无目标跑图 2.2s 后自动缩微淡出） -->
       <div class="hud bottom-right">
-        <button id="bagBtn" class="bag-btn" type="button" title="背包 (B)">
+        <button id="bagBtn" class="bag-btn hud-soft-idle" type="button" title="背包 (B)">
           <span>🎒</span>
           <small>背包</small>
           <span id="bagBadge" class="bag-badge hidden">0</span>
         </button>
         <div class="action-cluster">
           <div id="altDots" class="alt-dots"></div>
-          <button id="actionBtn" class="big-btn dim" type="button">
+          <button id="actionBtn" class="big-btn dim is-auto-hidden" type="button">
             <span id="actionIcon">·</span>
             <small id="actionLabel">靠近试试</small>
           </button>
@@ -103,7 +116,7 @@
       </div>
 
       <!-- 左下轻提示条 -->
-      <div id="toast" class="toast hidden"></div>
+      <div id="toast" class="toast is-hidden"></div>
 
       <!-- 场景切换暖奶油转场幕布（0.36s） -->
       <div id="zoneTransition" class="zone-transition" aria-hidden="true">
@@ -120,22 +133,25 @@
           <div id="modalBody" class="modal-body"></div>
         </div>
       </div>
-      <!-- 移动端竖屏主玩引导遮罩（非挂机态下提示横握，或一键进入竖屏挂机看店） -->
+
+      <!-- 右侧停靠式 3D 捏人抽屉（独立于 modalOverlay，不遮挡左侧 3D 舞台） -->
+      <aside id="avatarDrawer" class="avatar-drawer hidden" aria-label="3D 角色捏人"></aside>
+
+      <!-- 纯横屏强制引导遮罩（已彻底移除所有竖屏游玩与竖屏挂机入口） -->
       <div id="mobileOrientationOverlay" class="orientation-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="orientationTitle">
         <div class="orientation-card">
-          <div class="orientation-icon" aria-hidden="true">🔄</div>
-          <h2 id="orientationTitle">请横握手机游玩</h2>
-          <p>3D 走位、备菜烹饪与钓鱼缩圈需要横屏视野，防误触也更舒展；若只是想竖着单手挂机盯锅或看暖阳小店，可以直接切进挂机模式</p>
-          <button id="enterAfkFromPromptBtn" class="paper-btn mint" type="button">🌙 进入竖屏挂机看店</button>
+          <div class="orientation-icon" aria-hidden="true">📲</div>
+          <h2 id="orientationTitle">请将手机横过来游玩</h2>
+          <p>《晨熙园物语》为纯横屏 3D 暖阳体验。关闭系统「竖排方向锁定」后横握手机，即可畅游栖霞镇、做饭经营与好友联机</p>
         </div>
       </div>
 
-      <!-- 竖屏挂机看店 / 纯看景面板（24fps 省电渲染） -->
-      <div id="afkOverlay" class="afk-overlay hidden" aria-label="竖屏挂机看店面板">
+      <!-- 横屏省电看景 / 锅灶盯盘浮卡（仅横屏可用） -->
+      <div id="afkOverlay" class="afk-overlay hidden" aria-label="横屏看景与锅灶盯盘面板">
         <div id="afkCard" class="afk-card">
           <div class="afk-header">
-            <h2>🌙 竖屏挂机 · 暖阳看店</h2>
-            <span class="afk-badge">24fps 省电看景</span>
+            <h2>🍃 暖阳看景 · 锅灶盯盘</h2>
+            <span class="afk-badge">24fps 省电</span>
           </div>
           <div class="afk-status-bar">
             <div class="afk-status-meta">
@@ -158,11 +174,11 @@
             🔥 热度 Lv.1 · 🌿 寻常暖阳 · 📌 今日委托 0/3
           </div>
           <div class="afk-actions">
-            <button id="afkPureScenicBtn" class="paper-btn secondary" type="button">🍃 纯看景</button>
-            <button id="afkExitBtn" class="paper-btn" type="button">🔄 回横屏 3D 操控</button>
+            <button id="afkPureScenicBtn" class="paper-btn secondary" type="button">🍃 纯净看景</button>
+            <button id="afkExitBtn" class="paper-btn" type="button">↩ 回到 3D 操控</button>
           </div>
         </div>
-        <button id="afkWakeBtn" class="afk-wake-btn hidden" type="button">🌙 暖阳看景中 · 轻点唤回看板</button>
+        <button id="afkWakeBtn" class="afk-wake-btn hidden" type="button">🍃 暖阳看景中 · 轻点唤回看板</button>
       </div>
     </div>
   </body>
