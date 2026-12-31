@@ -72,3 +72,47 @@
 | `cc0/wildflowers.glb` | 生态 | Quaternius | 24.9 KB |
 | `cc0/willow-tree.glb` | 树木 | Quaternius | 101.5 KB |
 | `cc0/wooden-cart.glb` | 市集 | Quaternius | 104.8 KB |
+
+## 自制 Blender 4.0 原创 3D 资产（0 付费 API）
+
+以下 31 款 `.glb` 资产均由本仓 Blender 4.0 Python 脚本程序化建模并平滑着色导出，随本项目原创发布（无第三方版权限制）：
+
+- `tools/build_glb_assets.py`：基础烘焙坊核心件
+- `tools/build_custom_props.py`：海港灯塔与背饰套装
+- `tools/build_launch_assets.py`：Round 3 上市级精雕 12 件（圆润细分 + Soft-PBR 统一材质）
+- `tools/build_awesome_kit.py`：Awesome Skills 规范 Cozy/Chibi 精雕 8 件（圆角倒角 + `MAT_*` 命名）
+
+| 文件 | 类别 | 生成脚本 | 大小 |
+| --- | --- | --- | ---: |
+| `brick_oven.glb` | 厨房 | `tools/build_glb_assets.py` | 178 KB |
+| `croissant.glb` | 点心 | `tools/build_glb_assets.py` | 75 KB |
+| `cupcake.glb` | 点心 | `tools/build_glb_assets.py` | 102 KB |
+| `harvest_altar.glb` | 地标 | `tools/build_glb_assets.py` | 148 KB |
+| `plaza_fountain.glb` | 地标 | `tools/build_glb_assets.py` | 69 KB |
+| `back_basket.glb` | 背饰 | `tools/build_custom_props.py` | 180 KB |
+| `back_jar.glb` | 背饰 | `tools/build_custom_props.py` | 125 KB |
+| `back_lantern.glb` | 背饰 | `tools/build_custom_props.py` | 113 KB |
+| `back_pot.glb` | 背饰 | `tools/build_custom_props.py` | 141 KB |
+| `back_stove.glb` | 背饰 | `tools/build_custom_props.py` | 185 KB |
+| `lighthouse.glb` | 地标 | `tools/build_custom_props.py` | 293 KB |
+| `pangju_cat.glb` | 伴侣 | `tools/build_launch_assets.py` | 515 KB |
+| `shiba_dog.glb` | 伴侣 | `tools/build_launch_assets.py` | 302 KB |
+| `stove_copperpot.glb` | 厨房 | `tools/build_launch_assets.py` | 145 KB |
+| `stove_claypot.glb` | 厨房 | `tools/build_launch_assets.py` | 57 KB |
+| `stove_wok.glb` | 厨房 | `tools/build_launch_assets.py` | 112 KB |
+| `prep_mill.glb` | 厨房 | `tools/build_launch_assets.py` | 168 KB |
+| `creek_arch_bridge.glb` | 自然 | `tools/build_launch_assets.py` | 495 KB |
+| `crystal_cave_arch.glb` | 自然 | `tools/build_launch_assets.py` | 125 KB |
+| `cozy_tree_oak.glb` | 树木 | `tools/build_launch_assets.py` | 187 KB |
+| `cozy_tree_persimmon.glb` | 树木 | `tools/build_launch_assets.py` | 285 KB |
+| `wooden_pergola_arch.glb` | 传送门 | `tools/build_launch_assets.py` | 267 KB |
+| `coastal_reef_cluster.glb` | 自然 | `tools/build_launch_assets.py` | 74 KB |
+| `chibi_hat_straw.glb` | 帽饰 | `tools/build_awesome_kit.py` | 88 KB |
+| `chibi_hat_beret.glb` | 帽饰 | `tools/build_awesome_kit.py` | 45 KB |
+| `chibi_hat_toque.glb` | 帽饰 | `tools/build_awesome_kit.py` | 88 KB |
+| `bakery_counter_beveled.glb` | 柜体 | `tools/build_awesome_kit.py` | 114 KB |
+| `bakery_sorting_tray.glb` | 托盘 | `tools/build_awesome_kit.py` | 76 KB |
+| `cozy_dining_set.glb` | 家具 | `tools/build_awesome_kit.py` | 170 KB |
+| `street_cafe_umbrella.glb` | 街景 | `tools/build_awesome_kit.py` | 190 KB |
+| `serving_paddle_tray.glb` | 手持 | `tools/build_awesome_kit.py` | 79 KB |
+

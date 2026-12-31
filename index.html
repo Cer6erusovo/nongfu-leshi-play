@@ -16,13 +16,22 @@
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
     <title>晨熙园物语 · 栖霞镇暖阳 3D</title>
-    <script type="module" crossorigin src="./assets/index-Jmd0lOeH.js"></script>
-    <link rel="modulepreload" crossorigin href="./assets/three-DDg0BHyQ.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-G9TegkNd.css">
+    <script type="module" crossorigin src="./assets/index-D_LsSEhk.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/three-Dw1yBaPk.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-C-ERb5W-.css">
   </head>
   <body>
     <div id="app">
       <canvas id="gameCanvas"></canvas>
+
+      <!-- 首屏暖阳 3D 加载柔幕（pointer-events: none，首轮 GLB 就绪或 850ms 后自动淡出） -->
+      <div id="loadingCurtain" class="loading-curtain" aria-hidden="true">
+        <div class="loading-card">
+          <div class="loading-title">晨熙园物语</div>
+          <div class="loading-sub">正在烘焙暖阳栖霞镇 3D 场景…</div>
+          <div class="loading-track"><i id="loadingBarFill"></i></div>
+        </div>
+      </div>
 
       <!-- 极简按需准星：仅在 1P 且面前有多个竞争目标时轻柔淡入 -->
       <div id="reticle" class="reticle" aria-hidden="true"></div>
@@ -84,6 +93,7 @@
             <button id="buildBtn" class="menu-item-btn" type="button" title="装修模式 (M)">🛠 装修</button>
             <button id="afkBtn" class="menu-item-btn" type="button" title="横屏看景与盯锅 (Z)">🍃 看景盯锅</button>
             <button id="bgmToggleBtn" class="menu-item-btn" type="button" title="背景音乐与音效开关 (N)">🎵 音乐：开</button>
+            <button id="motionToggleBtn" class="menu-item-btn" type="button" title="减弱镜头微震与强动效">✨ 动效：标准</button>
             <button id="platformBtn" class="menu-item-btn" type="button" title="全屏与三端设置">📱 设置</button>
           </div>
         </div>

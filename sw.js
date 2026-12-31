@@ -1,4 +1,4 @@
-const CACHE_NAME = 'nongfu-leshi-pwa-v8';
+const CACHE_NAME = 'nongfu-leshi-pwa-v10';
 const HTML_CACHE_KEY = './index.html';
 const PRECACHE_URLS = [HTML_CACHE_KEY];
 
