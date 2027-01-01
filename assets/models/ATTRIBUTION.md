@@ -75,12 +75,13 @@
 
 ## 自制 Blender 4.0 原创 3D 资产（0 付费 API）
 
-以下 31 款 `.glb` 资产均由本仓 Blender 4.0 Python 脚本程序化建模并平滑着色导出，随本项目原创发布（无第三方版权限制）：
+以下 38 款 `.glb` 资产均由本仓 Blender 4.0 Python 脚本程序化建模并平滑着色导出，随本项目原创发布（无第三方版权限制）：
 
 - `tools/build_glb_assets.py`：基础烘焙坊核心件
 - `tools/build_custom_props.py`：海港灯塔与背饰套装
 - `tools/build_launch_assets.py`：Round 3 上市级精雕 12 件（圆润细分 + Soft-PBR 统一材质）
 - `tools/build_awesome_kit.py`：Awesome Skills 规范 Cozy/Chibi 精雕 8 件（圆角倒角 + `MAT_*` 命名）
+- `tools/build_stardew_polish_kit.py`：v11 质感升级 7 件（吉卜力圆润山丘/松柳/后院农具/铜质油烟机）
 
 | 文件 | 类别 | 生成脚本 | 大小 |
 | --- | --- | --- | ---: |
@@ -115,4 +116,10 @@
 | `cozy_dining_set.glb` | 家具 | `tools/build_awesome_kit.py` | 170 KB |
 | `street_cafe_umbrella.glb` | 街景 | `tools/build_awesome_kit.py` | 190 KB |
 | `serving_paddle_tray.glb` | 手持 | `tools/build_awesome_kit.py` | 79 KB |
-
+| `cozy_alpine_hill.glb` | 远景山丘 | `tools/build_stardew_polish_kit.py` | 188 KB |
+| `cozy_pine_tree.glb` | 树木 | `tools/build_stardew_polish_kit.py` | 188 KB |
+| `cozy_willow_tree.glb` | 树木 | `tools/build_stardew_polish_kit.py` | 103 KB |
+| `potting_bench_shed.glb` | 后院 | `tools/build_stardew_polish_kit.py` | 93 KB |
+| `farm_scarecrow.glb` | 后院 | `tools/build_stardew_polish_kit.py` | 64 KB |
+| `kitchen_range_hood.glb` | 厨房 | `tools/build_stardew_polish_kit.py` | 42 KB |
+| `crop_basket_display.glb` | 陈列 | `tools/build_stardew_polish_kit.py` | 88 KB |
